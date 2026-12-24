@@ -74,10 +74,22 @@
   color: var(--ink-muted);
 }
 
+.vl-orig-path {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  max-width: 360px;
+}
+
 .vl-orig-path code {
   color: var(--ink-secondary);
   font-size: 0.6875rem;
-  word-break: break-all;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: inline-block;
+  max-width: 100%;
 }
 
 .vl-diff-counts {

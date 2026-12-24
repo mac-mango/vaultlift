@@ -276,7 +276,7 @@
 }
 
 .vl-issue-path-cell {
-  max-width: 300px;
+  max-width: 360px;
 }
 
 .vl-issue-path {
@@ -284,7 +284,7 @@
   font-family: var(--font-mono);
   font-size: var(--text-xs);
   color: var(--ink-primary);
-  word-break: break-word;
+  overflow-wrap: break-word;
 }
 
 .vl-issue-line {
@@ -320,7 +320,7 @@
 }
 
 .vl-issue-jump {
-  color: var(--ink-muted);
+  color: var(--ink-secondary);
   display: inline-flex;
   transition: transform var(--duration-fast) var(--ease-out), color var(--duration-fast);
 }

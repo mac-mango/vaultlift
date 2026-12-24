@@ -16,7 +16,7 @@ import type { FileKind, HealthIssue, ProcessedFile } from '../engine/types';
 import { getBaseName, isImageFile } from './helpers';
 import './FileTree.css';
 
-export type FileFilterMode = 'all' | 'notes' | 'bases' | 'assets' | 'issues';
+export type FileFilterMode = 'all' | 'notes' | 'bases' | 'manifests' | 'assets' | 'issues';
 
 export interface FileTreeProps {
   files: ProcessedFile[];
@@ -39,6 +39,7 @@ const FILTER_OPTIONS: Array<{ id: FileFilterMode; label: string }> = [
   { id: 'all', label: 'All' },
   { id: 'notes', label: 'Notes' },
   { id: 'bases', label: 'Bases' },
+  { id: 'manifests', label: 'Manifests' },
   { id: 'assets', label: 'Assets' },
   { id: 'issues', label: 'Issues' },
 ];
@@ -138,31 +139,37 @@ export function FileTree({ files, issues, selectedFileId, onSelectFile }: FileTr
   const counts = useMemo(() => {
     let notes = 0;
     let bases = 0;
+    let manifests = 0;
     let assets = 0;
     let withIssues = 0;
     for (const file of files) {
       if (file.kind === 'markdown') notes += 1;
       else if (file.kind === 'base') bases += 1;
+      else if (file.kind === 'manifest') manifests += 1;
       else if (file.kind === 'asset') assets += 1;
       if ((issueCountsByPath.get(file.outputPath) ?? 0) > 0) withIssues += 1;
     }
-    return { all: files.length, notes, bases, assets, issues: withIssues };
+    return { all: files.length, notes, bases, manifests, assets, issues: withIssues };
   }, [files, issueCountsByPath]);
+
+  const effectiveFilterMode: FileFilterMode =
+    filterMode === 'manifests' && counts.manifests === 0 ? 'all' : filterMode;
 
   const filteredFiles = useMemo(() => {
     const q = query.trim().toLowerCase();
     return files.filter((file) => {
-      if (filterMode === 'notes' && file.kind !== 'markdown') return false;
-      if (filterMode === 'bases' && file.kind !== 'base') return false;
-      if (filterMode === 'assets' && file.kind !== 'asset') return false;
-      if (filterMode === 'issues' && (issueCountsByPath.get(file.outputPath) ?? 0) === 0) return false;
+      if (effectiveFilterMode === 'notes' && file.kind !== 'markdown') return false;
+      if (effectiveFilterMode === 'bases' && file.kind !== 'base') return false;
+      if (effectiveFilterMode === 'manifests' && file.kind !== 'manifest') return false;
+      if (effectiveFilterMode === 'assets' && file.kind !== 'asset') return false;
+      if (effectiveFilterMode === 'issues' && (issueCountsByPath.get(file.outputPath) ?? 0) === 0) return false;
       if (q) {
         const hay = `${file.outputPath} ${file.originalPath ?? ''}`.toLowerCase();
         return hay.includes(q);
       }
       return true;
     });
-  }, [files, query, filterMode, issueCountsByPath]);
+  }, [files, query, effectiveFilterMode, issueCountsByPath]);
 
   const treeRoots = useMemo(
     () => buildTree(filteredFiles, issueCountsByPath),
@@ -240,8 +247,12 @@ export function FileTree({ files, issues, selectedFileId, onSelectFile }: FileTr
         </div>
 
         <div className="vl-ft-filters" role="group" aria-label="File category filter">
-          {FILTER_OPTIONS.map((opt) => {
-            const active = filterMode === opt.id;
+          {FILTER_OPTIONS.filter((opt) => {
+            if (opt.id === 'manifests') return counts.manifests > 0;
+            if (opt.id === 'bases') return counts.bases > 0 || counts.manifests === 0;
+            return true;
+          }).map((opt) => {
+            const active = effectiveFilterMode === opt.id;
             return (
               <button
                 key={opt.id}
