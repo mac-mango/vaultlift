@@ -1,0 +1,154 @@
+.vl-progress-shell {
+  max-width: 720px;
+  width: 100%;
+  margin: var(--space-16) auto;
+  padding: 0 var(--space-6);
+}
+
+.vl-progress-panel {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-lg);
+  padding: var(--space-8);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.vl-progress-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.vl-progress-eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+
+.vl-progress-title {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: 500;
+  color: var(--ink-primary);
+  word-break: break-word;
+}
+
+.vl-progress-percent {
+  font-family: var(--font-mono);
+  font-size: var(--text-xl);
+  font-weight: 600;
+  color: var(--ink-primary);
+  flex-shrink: 0;
+}
+
+.vl-progress-track {
+  width: 100%;
+  height: 6px;
+  background-color: var(--bg-parchment);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+  border: 1px solid var(--border-hairline);
+}
+
+.vl-progress-fill {
+  height: 100%;
+  background-color: var(--accent);
+  transition: width 260ms var(--ease-out);
+  border-radius: var(--radius-pill);
+}
+
+.vl-progress-live {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  background-color: var(--bg-parchment);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+}
+
+.vl-progress-active-label {
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.vl-progress-message {
+  color: var(--ink-secondary);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+}
+
+.vl-stage-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--border-hairline);
+}
+
+.vl-stage-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--border-hairline);
+  transition: opacity var(--duration-fast) var(--ease-standard);
+}
+
+.vl-stage-item:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.vl-stage-icon {
+  margin-top: 2px;
+  flex-shrink: 0;
+  color: var(--ink-muted);
+}
+
+.vl-stage-item.is-done .vl-stage-icon {
+  color: var(--sage);
+}
+
+.vl-stage-item.is-active .vl-stage-icon {
+  color: var(--accent);
+}
+
+.vl-stage-item.is-pending {
+  opacity: 0.55;
+}
+
+.vl-stage-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.vl-stage-name {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.vl-stage-detail {
+  font-size: var(--text-xs);
+  color: var(--ink-secondary);
+}
+
+@keyframes vl-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.vl-spin {
+  animation: vl-spin 900ms linear infinite;
+}

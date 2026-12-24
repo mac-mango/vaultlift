@@ -1,0 +1,163 @@
+.vl-app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.vl-workspace {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.vl-workspace-error {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px var(--space-6);
+  background-color: var(--crimson-soft);
+  border-bottom: 1px solid rgba(194, 55, 41, 0.28);
+  color: var(--crimson);
+  font-size: var(--text-sm);
+  font-weight: 500;
+}
+
+.vl-workspace-error-text {
+  flex: 1;
+}
+
+.vl-error-dismiss {
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  line-height: 1;
+  color: var(--crimson);
+  transition: background-color var(--duration-fast);
+}
+
+.vl-error-dismiss:hover {
+  background-color: rgba(194, 55, 41, 0.12);
+}
+
+.vl-tabs-bar {
+  background-color: var(--bg-card);
+  border-bottom: 1px solid var(--border-hairline);
+  box-shadow: 0 1px 2px rgba(17, 26, 23, 0.03);
+}
+
+.vl-tabs-inner {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 var(--space-6);
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+}
+
+.vl-tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 2px;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--ink-secondary);
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  transition: var(--transition-colors);
+  white-space: nowrap;
+}
+
+.vl-tab:hover {
+  color: var(--ink-primary);
+}
+
+.vl-tab.is-active {
+  color: var(--ink-primary);
+  font-weight: 700;
+  border-bottom-color: var(--accent);
+}
+
+.vl-tab.is-active svg {
+  color: var(--accent);
+}
+
+.vl-tab-count {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  padding: 1px 7px;
+  border-radius: var(--radius-pill);
+  background-color: var(--bg-parchment);
+  color: var(--ink-secondary);
+}
+
+.vl-tab.is-active .vl-tab-count {
+  background-color: var(--accent-soft);
+  color: var(--accent);
+}
+
+.vl-tab-count.is-warn {
+  background-color: var(--ochre-soft);
+  color: var(--ochre);
+}
+
+.vl-files-shell {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 308px minmax(0, 1fr);
+  height: calc(100vh - var(--header-height) - 138px);
+  min-height: 560px;
+  max-width: 1440px;
+  width: 100%;
+  margin: 0 auto;
+  border-left: 1px solid var(--border-hairline);
+  border-right: 1px solid var(--border-hairline);
+  background-color: var(--bg-card);
+}
+
+.vl-tab-scroll {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.vl-rerun-overlay {
+  flex: 1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: var(--space-8) 0;
+}
+
+@media (max-width: 1440px) {
+  .vl-files-shell {
+    border-left: 0;
+    border-right: 0;
+  }
+}
+
+@media (max-width: 900px) {
+  .vl-tabs-inner {
+    padding: 0 var(--space-4);
+    gap: var(--space-4);
+    overflow-x: auto;
+  }
+
+  .vl-files-shell {
+    grid-template-columns: 1fr;
+    height: auto;
+    min-height: 0;
+  }
+
+  .vl-files-shell .vl-filetree {
+    max-height: 300px;
+    border-right: 0;
+    border-bottom: 1px solid var(--border-hairline);
+  }
+}

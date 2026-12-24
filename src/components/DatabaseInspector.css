@@ -1,0 +1,577 @@
+.vl-db-view {
+  max-width: 1360px;
+  width: 100%;
+  margin: 0 auto;
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.vl-db-empty {
+  max-width: 520px;
+  margin: var(--space-16) auto;
+  padding: var(--space-8);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  color: var(--ink-muted);
+}
+
+.vl-db-empty h3 {
+  font-family: var(--font-display);
+  color: var(--ink-primary);
+}
+
+.vl-db-empty p {
+  font-size: var(--text-sm);
+  line-height: var(--leading-relaxed);
+}
+
+.vl-db-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.vl-db-selector {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.vl-db-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-hairline);
+  background-color: var(--bg-card);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--ink-secondary);
+  box-shadow: var(--shadow-xs);
+  transition: var(--transition-surface);
+}
+
+.vl-db-pill:hover {
+  border-color: var(--border-strong);
+  color: var(--ink-primary);
+}
+
+.vl-db-pill.is-active {
+  border-color: var(--chrome-bg);
+  background-color: var(--chrome-bg);
+  color: var(--chrome-ink);
+  font-weight: 600;
+  box-shadow: var(--shadow-sm);
+}
+
+.vl-db-pill.is-active svg {
+  color: var(--accent-bright);
+}
+
+.vl-db-pill-count {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  color: var(--ink-muted);
+  background-color: var(--bg-parchment);
+  padding: 1px 7px;
+  border-radius: var(--radius-pill);
+}
+
+.vl-db-pill.is-active .vl-db-pill-count {
+  background-color: var(--chrome-elevated);
+  color: var(--chrome-ink);
+}
+
+.vl-db-tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.vl-db-meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+  padding-top: var(--space-1);
+}
+
+.vl-db-meta-left {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.vl-db-name {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: 500;
+  color: var(--ink-primary);
+}
+
+.vl-db-path {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--ink-muted);
+}
+
+.vl-db-totals {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.vl-db-total-chip {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--sage);
+  background-color: var(--sage-soft);
+  border: 1px solid rgba(29, 122, 84, 0.22);
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+}
+
+/* Schema strip */
+.vl-schema-strip {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xs);
+}
+
+.vl-schema-label {
+  font-family: var(--font-mono);
+  font-size: 0.675rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-caps);
+  color: var(--ink-muted);
+  padding-top: 5px;
+  flex-shrink: 0;
+}
+
+.vl-schema-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.vl-schema-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 9px;
+  background-color: var(--bg-paper);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-xs);
+}
+
+.vl-schema-chip.is-kanban {
+  border-color: rgba(212, 79, 39, 0.4);
+  background-color: var(--accent-soft);
+}
+
+.vl-schema-raw {
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.vl-schema-arrow {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  color: var(--ink-muted);
+}
+
+.vl-type-badge {
+  font-family: var(--font-mono);
+  font-size: 0.61rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 1px 6px;
+  border-radius: var(--radius-xs);
+  background-color: var(--bg-parchment);
+  color: var(--ink-secondary);
+}
+
+.vl-type-badge.is-currency,
+.vl-type-badge.is-percent,
+.vl-type-badge.is-number {
+  background-color: var(--sage-soft);
+  color: var(--sage);
+}
+
+.vl-type-badge.is-relation,
+.vl-type-badge.is-date {
+  background-color: var(--ochre-soft);
+  color: var(--ochre);
+}
+
+.vl-type-badge.is-email,
+.vl-type-badge.is-url {
+  background-color: var(--cobalt-soft);
+  color: var(--cobalt);
+}
+
+.vl-schema-chip.is-kanban .vl-type-badge {
+  background-color: var(--accent);
+  color: var(--ink-on-accent);
+}
+
+/* Table view */
+.vl-db-table-wrap {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  overflow-x: auto;
+}
+
+.vl-db-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+}
+
+.vl-db-table th {
+  text-align: left;
+  padding: 11px 16px;
+  font-family: var(--font-mono);
+  font-size: 0.675rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.055em;
+  color: var(--ink-muted);
+  background-color: var(--bg-paper);
+  border-bottom: 1px solid var(--border-hairline);
+  white-space: nowrap;
+}
+
+.vl-db-table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border-hairline);
+  vertical-align: top;
+  color: var(--ink-secondary);
+}
+
+.vl-db-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.vl-db-row {
+  cursor: pointer;
+  transition: background-color 110ms var(--ease-standard);
+}
+
+.vl-db-row:hover {
+  background-color: var(--bg-surface-hover);
+}
+
+.vl-db-row:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+
+.vl-db-title-cell {
+  white-space: nowrap;
+}
+
+.vl-db-row-title {
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.vl-stub-badge {
+  margin-left: 7px;
+  font-family: var(--font-mono);
+  font-size: 0.61rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 2px 6px;
+  border-radius: var(--radius-xs);
+  background-color: var(--ochre-soft);
+  color: var(--ochre);
+}
+
+.vl-cell-mono {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--ink-primary);
+  white-space: nowrap;
+}
+
+.vl-cell-select {
+  display: inline-block;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  background-color: var(--bg-paper);
+  border: 1px solid var(--border-hairline);
+  color: var(--ink-primary);
+  white-space: nowrap;
+}
+
+.vl-cell-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.vl-cell-tag {
+  font-size: 0.6875rem;
+  font-weight: 500;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background-color: var(--bg-parchment);
+  color: var(--ink-secondary);
+  white-space: nowrap;
+}
+
+.vl-cell-tag.is-rel {
+  background-color: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.vl-cell-empty {
+  color: var(--ink-muted);
+}
+
+/* Tactile Kanban Board */
+.vl-kanban-board {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(260px, 1fr);
+  gap: var(--space-4);
+  overflow-x: auto;
+  padding-bottom: var(--space-3);
+  align-items: start;
+}
+
+.vl-kanban-col {
+  background-color: var(--bg-parchment);
+  border: 1px solid var(--border-hairline);
+  border-top: 3px solid var(--cobalt);
+  border-radius: var(--radius-lg);
+  padding: var(--space-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-height: 200px;
+}
+
+.vl-kanban-col.is-planned {
+  border-top-color: var(--cobalt);
+}
+
+.vl-kanban-col.is-progress {
+  border-top-color: var(--accent);
+}
+
+.vl-kanban-col.is-review {
+  border-top-color: var(--ochre);
+}
+
+.vl-kanban-col.is-done {
+  border-top-color: var(--sage);
+}
+
+.vl-kanban-col-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2px 4px var(--space-2);
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.vl-kanban-col-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-mono);
+  font-size: 0.71rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.055em;
+  color: var(--ink-primary);
+}
+
+.vl-kanban-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: var(--radius-pill);
+  background-color: var(--cobalt);
+}
+
+.vl-kanban-dot.is-progress {
+  background-color: var(--accent);
+}
+
+.vl-kanban-dot.is-review {
+  background-color: var(--ochre);
+}
+
+.vl-kanban-dot.is-done {
+  background-color: var(--sage);
+}
+
+.vl-kanban-col-count {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  padding: 1px 7px;
+  border-radius: var(--radius-pill);
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-hairline);
+  color: var(--ink-secondary);
+}
+
+.vl-kanban-cards {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.vl-kanban-empty {
+  padding: var(--space-5) var(--space-2);
+  font-size: var(--text-xs);
+  color: var(--ink-muted);
+  text-align: center;
+}
+
+.vl-kanban-card {
+  text-align: left;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  padding: 13px 14px;
+  box-shadow: var(--shadow-xs);
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  transition: var(--transition-surface);
+}
+
+.vl-kanban-card:hover {
+  border-color: var(--accent);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.vl-kanban-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.vl-kanban-card-title {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--ink-primary);
+  line-height: 1.35;
+}
+
+.vl-kanban-card-props {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 6px;
+  border-top: 1px solid var(--bg-parchment);
+}
+
+.vl-kanban-prop {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-2);
+  font-size: 0.7rem;
+}
+
+.vl-kanban-prop-key {
+  color: var(--ink-muted);
+  flex-shrink: 0;
+}
+
+.vl-kanban-prop-val {
+  font-family: var(--font-mono);
+  color: var(--ink-primary);
+  text-align: right;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Dark Obsidian-Spruce YAML Surface */
+.vl-yaml-wrap {
+  background-color: var(--chrome-bg);
+  border: 1px solid rgba(17, 26, 23, 0.88);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+}
+
+.vl-yaml-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: 11px 16px;
+  background-color: var(--chrome-surface);
+  border-bottom: 1px solid var(--chrome-border);
+  flex-wrap: wrap;
+}
+
+.vl-yaml-title {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--chrome-secondary);
+}
+
+.vl-yaml-head .vl-btn-ghost {
+  background-color: var(--chrome-elevated);
+  border-color: var(--chrome-border);
+  color: var(--chrome-ink);
+}
+
+.vl-yaml-head .vl-btn-ghost:hover:not(:disabled) {
+  background-color: var(--chrome-hover);
+  border-color: var(--chrome-border-strong);
+  color: var(--chrome-ink);
+}
+
+.vl-yaml-pre {
+  padding: var(--space-5) var(--space-6);
+  font-family: var(--font-mono);
+  font-size: 0.825rem;
+  line-height: 1.66;
+  color: var(--chrome-ink);
+  overflow-x: auto;
+}
+
+@media (max-width: 720px) {
+  .vl-db-view {
+    padding: var(--space-4);
+  }
+
+  .vl-schema-strip {
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+}
